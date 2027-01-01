@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAZI SHOHARAB ALI HIGH SCHOOL AND COLLEGE</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --text-color: #333333;
+            --card-bg: #ffffff;
+            --primary: #0b4f6c;
+            --primary-dark: #08384d;
+            --accent: #f39c12;
+            --accent-hover: #d68910;
+            --border-color: #e0e0e0;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Dark mode variables */
+        body.dark-mode {
+            --bg-color: #12181b;
+            --text-color: #e4e9ec;
+            --card-bg: #1e272e;
+            --primary: #146c94;
+            --primary-dark: #0a2634;
+            --border-color: #34495e;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--primary);
+            color: #fff;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo h1 {
+            font-size: 20px;
+            letter-spacing: 0.3px;
+        }
+
+        .logo p {
+            font-size: 12px;
+            color: #d9eef5;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 18px;
+            align-items: center;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .theme-btn {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .theme-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        /* Mobile menu button */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero banner */
+        .hero {
+            background: linear-gradient(rgba(11, 79, 108, 0.85), rgba(8, 56, 77, 0.9));
+            color: #fff;
+            text-align: center;
+            padding: 75px 20px;
+        }
+
+        .hero h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #fff;
+            padding: 10px 22px;
+            margin-top: 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* Container & Grid */
+        .container {
+            width: 90%;
+            max-width: 1120px;
+            margin: 30px auto;
+        }
+
+        .section-title {
+            color: var(--primary);
+            margin: 35px 0 18px;
+            font-size: 24px;
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+        }
+
+        body.dark-mode .section-title {
+            color: #5dade2;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 6px;
+        }
+
+        body.dark-mode .card h3 {
+            color: #5dade2;
+        }
+
+        .notice-list {
+            list-style: none;
+        }
+
+        .notice-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        /* Teachers list */
+        .teacher-card {
+            text-align: center;
+        }
+
+        .teacher-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 12px;
+            font-weight: bold;
+        }
+
+        .teacher-card h4 {
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .teacher-card .role {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        /* Photo gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .gallery-placeholder {
+            height: 150px;
+            background: linear-gradient(135deg, #0b4f6c, #1e88a8);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            font-weight: 500;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .gallery-caption {
+            padding: 10px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        /* Admission form */
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: #fff;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 45px;
+            font-size: 14px;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+                order: 3;
+                margin-top: 15px;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+                padding-top: 10px;
+                border-top: 1px solid rgba(255, 255, 255, 0.2);
+            }
+
+            header {
+                flex-wrap: wrap;
+            }
+
+            .logo h1 {
+                font-size: 16px;
+            }
+
+            .hero h2 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>HAZI SHOHARAB ALI HIGH SCHOOL AND COLLEGE</h1>
+            <p>Knowledge Is Power | A Trusted Center for Quality Education</p>
+        </div>
+
+        <div class="header-controls">
+            <button class="theme-btn" id="themeToggle" title="Toggle theme">🌙 Dark Mode</button>
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+        </div>
+
+        <nav id="mainNav">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#notices">Notices</a></li>
+                <li><a href="#teachers">Teachers</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#admission">Admission</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h2>HAZI SHOHARAB ALI HIGH SCHOOL AND COLLEGE</h2>
+        <p>Modern instruction, dedicated faculty, and a welcoming campus.</p>
+        <a href="#admission" class="btn">Apply for Admission Online</a>
+    </section>
+
+    <div class="container">
+        <!-- Notices & Principal's Message -->
+        <div class="grid" id="notices">
+            <div class="card">
+                <h3>Recent Notices</h3>
+                <ul class="notice-list">
+                    <li>Admission circular for the 2027 academic year has been published.</li>
+                    <li>Annual sports competition will be held next month.</li>
+                    <li>Updated class routines for Grades 6 to 12 are now available.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Principal's Message</h3>
+                <p>Our mission is to empower every student with integrity, technical skills, and creative thinking. Partnership with parents is the foundation of our progress.</p>
+            </div>
+        </div>
+
+        <!-- Teachers List -->
+        <h2 class="section-title" id="teachers">Our Faculty</h2>
+        <div class="grid">
+            <div class="card teacher-card">
+                <div class="teacher-avatar">M</div>
+                <h4>Md. Mahbubur Rahman</h4>
+                <div class="role">Principal / Head Teacher</div>
+                <p>M.Sc. in Mathematics, B.Ed.</p>
+            </div>
+            <div class="card teacher-card">
+                <div class="teacher-avatar">S</div>
+                <h4>Salma Akter</h4>
+                <div class="role">Assistant Head Teacher</div>
+                <p>M.A. in English, M.Ed.</p>
+            </div>
+            <div class="card teacher-card">
+                <div class="teacher-avatar">K</div>
+                <h4>Kamrul Islam</h4>
+                <div class="role">Senior Teacher (Science)</div>
+                <p>M.Sc. in Physics</p>
+            </div>
+        </div>
+
+        <!-- Photo Gallery -->
+        <h2 class="section-title" id="gallery">Photo Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <!-- Replace gallery-placeholder with <img src="campus.jpg" alt="Campus" style="width:100%; height:150px; object-fit:cover;"> -->
+                <div class="gallery-placeholder">School &amp; College Building</div>
+                <div class="gallery-caption">Our Green Campus</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">Computer Lab</div>
+                <div class="gallery-caption">Modern Digital Lab</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">Science Fair</div>
+                <div class="gallery-caption">Annual Science &amp; Technology Fair</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">Sports Day</div>
+                <div class="gallery-caption">Annual Sports &amp; Cultural Event</div>
+            </div>
+        </div>
+
+        <!-- Admission Form -->
+        <h2 class="section-title" id="admission">Online Admission Form</h2>
+        <div class="card">
+            <form id="admissionForm">
+                <div class="grid">
+                    <div class="form-group">
+                        <label for="name">Student's Full Name *</label>
+                        <input type="text" id="name" name="name" placeholder="e.g., Tanvir Ahmed" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fatherName">Father's Name *</label>
+                        <input type="text" id="fatherName" name="fatherName" placeholder="e.g., Shoharab Ali" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="motherName">Mother's Name *</label>
+                        <input type="text" id="motherName" name="motherName" placeholder="e.g., Rashida Begum" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bloodGroup">Blood Group *</label>
+                        <select id="bloodGroup" name="bloodGroup" required>
+                            <option value="">Select blood group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender *</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="previousSchool">Previous School</label>
+                        <input type="text" id="previousSchool" name="previousSchool" placeholder="e.g., Govt. Primary School">
+                    </div>
+                    <div class="form-group">
+                        <label for="previousClass">Previous Class</label>
+                        <input type="text" id="previousClass" name="previousClass" placeholder="e.g., Grade 5">
+                    </div>
+                    <div class="form-group">
+                        <label for="class">Applying for Class *</label>
+                        <select id="class" name="class" required>
+                            <option value="">Select a class</option>
+                            <option value="6">Grade 6</option>
+                            <option value="7">Grade 7</option>
+                            <option value="8">Grade 8</option>
+                            <option value="9">Grade 9</option>
+                            <option value="11">Grade 11 (College)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="dob">Date of Birth *</label>
+                        <input type="date" id="dob" name="dob" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Guardian's Mobile Number *</label>
+                        <input type="tel" id="phone" name="phone" placeholder="01XXXXXXXXX" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="address">Current Address *</label>
+                    <textarea id="address" name="address" rows="2" placeholder="Village/Area, Post Office, Upazila, District" required></textarea>
+                </div>
+                <button type="submit" class="btn" id="submitBtn">Submit Application</button>
+                <p id="formStatus" style="margin-top: 10px; font-weight: 600;"></p>
+            </form>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <p><strong>Address:</strong> School Road, Sadar | <strong>Phone:</strong> +880 1700-000000 | <strong>Email:</strong> info@school.edu.bd</p>
+        <p>&copy; 2027 HAZI SHOHARAB ALI HIGH SCHOOL AND COLLEGE. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav');
+
+        menuToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+        });
+
+        // Dark mode toggle
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            if (document.body.classList.contains('dark-mode')) {
+                themeToggle.textContent = '☀️ Light Mode';
+            } else {
+                themeToggle.textContent = '🌙 Dark Mode';
+            }
+        });
+
+        // Submit admission form to Google Sheets Apps Script
+        const SCRIPT_URL = 'YOUR_APPS_SCRIPT_WEB_APP_URL';
+        const admissionForm = document.getElementById('admissionForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const formStatus = document.getElementById('formStatus');
+
+        admissionForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (!SCRIPT_URL || SCRIPT_URL === 'YOUR_APPS_SCRIPT_WEB_APP_URL') {
+                formStatus.style.color = 'crimson';
+                formStatus.textContent = 'Please add your Google Apps Script Web app URL to SCRIPT_URL first.';
+                return;
+            }
+
+            submitBtn.disabled = true;
+            formStatus.style.color = '';
+            formStatus.textContent = 'Submitting application...';
+
+            const formData = new URLSearchParams(new FormData(admissionForm));
+
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: formData
+                });
+                formStatus.style.color = 'green';
+                formStatus.textContent = 'Your application has been submitted to Google Sheets!';
+                admissionForm.reset();
+            } catch (err) {
+                formStatus.style.color = 'crimson';
+                formStatus.textContent = 'Sorry, the application could not be submitted. Please try again.';
+            } finally {
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
